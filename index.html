@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#153e37">
+<title>NeoJaundice Lab · Analisis warna kulit</title>
+<meta name="description" content="Praktikum machine learning dengan foto kulit dada NeoJaundice. Latih Random Forest dan pelajari prediksi serta kesalahannya.">
+<link rel="icon" href="assets/icon.png"><link rel="stylesheet" href="style.css">
+<script src="lab.js" defer></script><script src="app.js" defer></script>
+</head>
+<body>
+<a href="#konten" class="skip">Ke konten utama</a>
+<header class="top"><div class="shell bar"><a class="brand" href="#foto" aria-label="NeoJaundice Lab"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>NeoJaundice <em>Lab</em></span></a>
+<nav aria-label="Navigasi utama"><a href="#foto" data-route="foto">Analisis foto</a><a href="#latih" data-route="latih">Pelatihan &amp; evaluasi</a><a href="#panduan" data-route="panduan">Panduan</a></nav>
+<a class="download small-download" href="#panduan">Panduan proyek</a></div></header>
+<main id="konten" class="shell" tabindex="-1">
+<div id="loading" role="status" class="load-banner">Memuat model dan data penelitian…</div>
+<section id="foto" class="page">
+<div class="headline"><div><div class="eyebrow"><span class="line"></span> LABORATORIUM CITRA</div><h1>Analisis foto kulit</h1><p>Pelajari bagaimana warna kulit dada dipetakan ke kelompok bilirubin pada dataset NeoJaundice.</p></div><div class="status"><span class="dot"></span><span id="model-status">Memuat model</span></div></div>
+<div class="main-grid">
+<article class="card input-card">
+<div class="card-head"><h2>Citra masukan</h2><span class="metadata">Area kulit dada</span></div>
+<div class="source-controls" role="group" aria-label="Sumber foto"><button type="button" class="source active" data-mode="contoh" aria-pressed="true"><span class="ico grid-ico" aria-hidden="true"></span>Contoh uji</button><button type="button" class="source" data-mode="unggah" aria-pressed="false"><span class="ico up-ico" aria-hidden="true"></span>Unggah</button><button type="button" class="source" data-mode="kamera" aria-pressed="false"><span class="ico cam-ico" aria-hidden="true"></span>Kamera</button></div>
+<div id="mode-contoh" class="mode-controls"><label for="example">Fitur warna dari data uji</label><select id="example"><option>Memuat contoh…</option></select></div>
+<div id="mode-unggah" class="mode-controls upload" hidden><label class="file-btn" for="file">Pilih foto JPG atau PNG<input id="file" type="file" accept="image/jpeg,image/png"></label><span class="muted">Hingga 20 MB per foto</span></div>
+<div id="mode-kamera" class="mode-controls camera-opts" hidden><button id="open-camera" type="button" class="btn ancillary">Aktifkan kamera</button><button id="take" class="btn primary" type="button" hidden>Ambil foto</button><button id="stop-camera" class="linkbtn" type="button" hidden>Tutup kamera</button></div>
+<div class="viewer" id="viewer"><canvas id="preview" role="img" aria-label="Foto dengan bingkai area kulit yang dianalisis" hidden></canvas><video id="video" playsinline muted autoplay hidden></video><div id="empty-img" class="empty-img">Pratinjau foto akan muncul di sini.</div><span class="viewer-hint" id="viewer-hint" hidden>Klik kulit untuk menggeser bingkai</span></div>
+<div class="below-view"><span><span class="roi-key"></span>Area kulit yang dibaca</span><button class="linkbtn" id="reset-roi" type="button" disabled>Pusatkan bingkai</button></div>
+<details class="adjust" id="adjust" hidden><summary>Atur posisi dengan penggeser</summary><div class="sliders"><label>Mendatar<input aria-label="Posisi mendatar" id="roi-x" type="range" min="0" max="100" value="50"></label><label>Vertikal<input aria-label="Posisi vertikal" id="roi-y" type="range" min="0" max="100" value="50"></label></div></details>
+<p id="photo-msg" class="notice" role="status" hidden></p><button class="btn primary full" type="button" id="predict" disabled>Analisis foto</button>
+</article>
+<aside class="result-column">
+<article class="card result-card"><div class="card-head"><h2>Hasil prediksi</h2><span class="result-symbol" aria-hidden="true"><i></i><i></i><i></i></span></div>
+<div id="result-empty" class="placeholder"><p>Hasil akan muncul setelah foto dianalisis.</p></div>
+<div id="result" aria-live="polite" hidden>
+<div class="result-tint"><span class="overline">Kelompok bilirubin</span><div id="out-label" class="result-label"></div><div class="score-caption"><span>Skor model untuk kelas tinggi</span><b id="out-score"></b></div><div id="scale" class="score-scale"><i id="marker"></i></div><div class="ends"><span>0 · Rendah</span><span>1 · Tinggi</span></div></div>
+<h3 class="feature-title">Warna pada bingkai</h3><div class="features"><div><span>L* · Cerah</span><strong id="out-L"></strong></div><div><span>a* · Merah</span><strong id="out-a"></strong></div><div><span>b* · Kuning</span><strong id="out-b"></strong></div></div>
+<div id="reference-wrap" class="reference" hidden><button id="reference-btn" class="linkbtn" type="button" aria-expanded="false">Lihat label rujukan</button><p id="reference" hidden></p></div>
+</div></article>
+<section class="note-card"><span class="note-marker" aria-hidden="true">i</span><div><h3>Cara membaca hasil</h3><p>Skor menunjukkan kecenderungan model terhadap label penelitian. Pengukuran bilirubin pada bayi memerlukan pemeriksaan klinis. Foto kamera dengan pencahayaan berbeda digunakan sebagai demonstrasi.</p></div></section>
+</aside></div></section>
+<section id="latih" class="page" hidden>
+<div class="headline"><div><div class="eyebrow"><span class="line"></span> RANDOM FOREST</div><h1>Pelatihan &amp; evaluasi</h1><p>Lihat performa model pada bayi yang disisihkan sejak awal. Hitung ulang dengan pembagian data yang sama.</p></div></div>
+<div class="trainbar"><div><h2>Latih model di perangkat ini</h2><p id="train-info">Memuat rincian pelatihan…</p></div><button id="train-btn" class="btn primary" disabled>Latih ulang model</button></div>
+<p class="notice" id="train-status" role="status" hidden></p><div class="metric-grid" id="metrics"></div>
+<div class="analysis-grid"><article class="card"><div class="card-head"><h2>Matriks kebingungan</h2></div><p class="muted">Baris menunjukkan label rujukan, kolom menunjukkan prediksi.</p><div id="matrix"></div><p class="interpret" id="misses"></p></article>
+<article class="card"><div class="card-head"><h2>Pembanding &amp; kestabilan</h2></div><div id="comparison" class="stats"></div><p class="muted" id="ci-info"></p></article></div>
+<details class="guide-box"><summary>Rincian metrik, parameter, dan data uji</summary><div id="training-detail"></div><button id="export" class="btn ancillary" type="button">Unduh prediksi uji (CSV)</button></details></section>
+<section id="panduan" class="page" hidden>
+<div class="headline"><div><div class="eyebrow"><span class="line"></span> PANDUAN PRAKTIKUM</div><h1>Cara kerja model</h1><p>Ikuti perjalanan satu foto, mulai dari label penelitian hingga prediksi yang muncul di layar.</p></div></div>
+<div class="guide-layout"><div>
+<article class="card guide-intro"><h2>Dari foto ke prediksi</h2><ol class="steps">
+<li><h3>Pilih kulit dada</h3><p>Gunakan foto dengan kulit terlihat jelas. Bingkai persegi di tengah mengambil sisi 20% dari dimensi terpendek. Pada foto sendiri, klik bagian kulit atau gunakan penggeser agar pakaian, kartu warna, dan bayangan kuat berada di luar bingkai.</p></li>
+<li><h3>Ringkas warna menjadi tiga angka</h3><p>Warna setiap piksel diubah dari sRGB ke CIELAB dengan acuan putih D65. Median tiap kanal menghasilkan L* (terang–gelap), a* (hijau–merah), dan b* (biru–kuning). Nilai b* yang lebih besar menunjukkan warna lebih kuning. Model tetap membaca ketiga kanal bersama.</p></li>
+<li><h3>Pelajari hubungan dengan label</h3><p>Setiap pohon keputusan berlatih pada sampel acak bayi dari kelompok latih. Pohon mempelajari batas-batas nilai warna yang membedakan kedua kelas. Random Forest merata-ratakan skor 100 pohon. Skor di atas 0,5 masuk kelompok tinggi.</p></li>
+<li><h3>Uji dengan bayi yang disisihkan</h3><p>Prediksi dibandingkan dengan label rujukan pada data uji. Perhatikan berapa kasus tinggi yang terlewat dan berapa kasus rendah yang keliru diprediksi tinggi. Empat contoh pada halaman analisis memakai fitur warna dari kelompok uji ini.</p></li></ol></article>
+<details class="guide-box"><summary>Dataset dan arti label</summary><div><p>NeoJaundice berasal dari Xuzhou Central Hospital, Tiongkok. Dataset memuat 2.235 foto dari 745 bayi. Penulis melaporkan tiga area tubuh dan penggunaan kartu kalibrasi warna. Pada CSV rilis ini, semua label 1 memiliki bilirubin serum &gt;12,9 mg/dL dan semua label 0 memiliki nilai ≤12,9 mg/dL. Kedua kelas mencakup 311 dan 434 bayi.</p><p>Proyek memakai satu foto dengan akhiran <code>-3.jpg</code> per bayi. CSV tidak menyimpan nama area tubuh. Pada dua bayi yang diilustrasikan di Gambar 4b publikasi, citra dengan akhiran ini cocok dengan panel dada. Satu foto identik pada dua ID bayi dikeluarkan sebelum pembagian, sehingga tersedia 744 citra unik. Fungsi ekstraksi disertakan dalam paket proyek. Hanya tiga fitur warna yang masuk ke model.</p></div></details>
+<details class="guide-box"><summary>Batas penggunaan dan pengaruh pencahayaan</summary><div><p>Foto penelitian diambil dengan kartu warna dan protokol satu rumah sakit. Proyek ini memotong area kulit tanpa koreksi warna berbasis kartu. Warna lampu, kamera, bayangan, dan pemilihan bingkai dapat mengubah skor. Model belum diuji pada foto HP di Indonesia atau pada kelompok warna kulit yang berbeda.</p><p>Kamera dapat menerima objek apa saja. Pastikan bingkai berisi kulit dada pada demonstrasi. Skor model belum dikalibrasi sebagai peluang klinis. Label mengikuti ambang penelitian dan tidak menentukan diagnosis atau kebutuhan fototerapi.</p></div></details>
+<details class="guide-box"><summary>Menjalankan di laptop atau Google Colab</summary><div><p>Unduh dan ekstrak repositori. Di Google Colab, buka <code>Praktikum_NeoJaundice.ipynb</code> dan unggah ZIP repositori saat diminta. Di laptop, buka terminal di folder hasil ekstrak dengan Python 3.11 atau 3.12 dan jalankan dua perintah berikut.</p><pre>python -m pip install -r requirements.txt
+python -m streamlit run app.py</pre><p>Versi laptop menggunakan Python, Streamlit dan scikit-learn. Website ini melatih fungsi Python yang sama melalui Pyodide. Pelatihan di browser memerlukan akses internet untuk memuat Pyodide dan dependensinya. Panduan tertulis dan data fitur tersedia dalam paket.</p></div></details>
+</div><aside><article class="resource-card"><h2>Bahan praktikum</h2><p>Notebook ini memandu pelatihan di CPU dan evaluasi pada 149 bayi uji.</p><a class="btn light" href="Praktikum_NeoJaundice.ipynb" download>Unduh notebook</a><a class="resource-link" href="MODEL_CARD.md" download>Unduh catatan model</a></article>
+<article class="card sources"><h2>Sumber</h2><a href="https://doi.org/10.6084/m9.figshare.22302559.v1" target="_blank" rel="noopener">Dataset NeoJaundice · Figshare</a><a href="https://doi.org/10.1038/s41597-023-02460-0" target="_blank" rel="noopener">Wang dkk. · Scientific Data</a><a href="https://scikit-learn.org/1.6/modules/generated/sklearn.ensemble.RandomForestClassifier.html" target="_blank" rel="noopener">Dokumentasi Random Forest</a></article></aside></div></section>
+</main><footer class="shell footer"><span>NeoJaundice Lab</span><span>Praktikum Teknologi Kedokteran · Pemrosesan foto di perangkat</span></footer>
+</body></html>

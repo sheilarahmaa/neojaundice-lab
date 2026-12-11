@@ -1,0 +1,4 @@
+-r requirements-ml.txt
+Pillow==11.3.0
+pandas==2.3.3
+streamlit==1.48.1

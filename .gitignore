@@ -1,0 +1,32 @@
+# Python, lingkungan lokal, dan konfigurasi pribadi
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+.streamlit/secrets.toml
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+
+# Data sumber dan foto lokal. Simpan masukan pribadi di folder ini.
+data/raw/
+data/samples/
+examples/
+uploads/
+private/
+*.zip
+*.rar
+*.jpg
+*.jpeg
+*.heic
+*.heif
+*.png
+!assets/icon.png
+!/uji_warna.png
+*.key
+*.pem
+
+# Hasil eksperimen baru disimpan terpisah dari model rujukan.
+outputs/
